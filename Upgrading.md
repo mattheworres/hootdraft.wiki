@@ -1,0 +1,24 @@
+# Upgrading PHP Draft 2.2 or higher using Deployer
+
+Seamlessly deploy new versions of PHPDraft using Deployer.
+
+1. Download the latest release from [the project releases page](https://github.com/mattheworres/phpdraft/releases), extract it to a temporary local folder
+1. Open a terminal window and navigate to the temporary local folder.
+1. Run **`vendor/bin/dep import`** and provide the settings importer with the location of your settings backup.
+    * Alternatively, if you have no settings backup you should run the PHP Draft setup wizard by running **`vendor/bin/dep setup`**. After completing the wizard, it is recommended you back your settings up by running **`vendor/bin/dep backup`**
+1. Run **`vendor/bin/dep deploy`** to begin the deployment process.
+1. _Optional_: If using php-fpm, you will need to [restart the service](https://serverfault.com/a/189961) as the deployment process uses symlinks, and  PHP will still be using the previous release of code.
+
+# Upgrading PHP Draft 2.1 to 2.2 using Deployer
+
+In addition to adding Deployer deployments, version 2.2 also added Phinx database migrations in favor of hand-coded SQL files. Now, database updates are done automatically via the deployment process for a cleaner, more consistent deployment experience.
+
+1. Back up your site database and files so that in the event that something goes wrong, you can restore PHP Draft.
+1. Download the latest release from [the project releases page](https://github.com/mattheworres/phpdraft/releases), extract it to a temporary local folder
+1. First, prepare your webserver to point to a symlink called `current` from within the current base directory. If your site is currently being served from `/var/www/example.com/html`, move all of that code into a folder called `/var/www/example.com/html/releases/0` and [create a symbolic link](https://stackoverflow.com/a/1951752/324527) `current` that points to the `0` folder (so `/var/www/example.com/html/current`).
+1. Ensure your webserver correctly serves and runs PHP Draft with the symlink in place before continuing.
+1. Next, grab the `/db/scripts/2.1_to_2.2_Upgrade.sql` script and run it against your PHP Draft database. In addition to changing charsets over to `utf8`, this also adds the necessary phinx table to track database changes in the future.
+1. Open a terminal window and navigate to the temporary local folder (see above).
+1. Run the PHP Draft setup wizard by running **`vendor/bin/dep setup`**. After completing the wizard, it is recommended you back your settings up by running **`vendor/bin/dep backup`**
+1. Run **`vendor/bin/dep deploy`** to begin the deployment process.
+1. _Optional_: If using php-fpm, you will need to [restart the service](https://serverfault.com/a/189961) as the deployment process uses symlinks, and  PHP will still be using the previous release of code.
