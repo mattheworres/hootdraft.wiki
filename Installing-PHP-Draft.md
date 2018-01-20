@@ -5,7 +5,7 @@
  1. Additionally, you should have a webserver (Apache, Nginx or IIS) setup to serve HTML and PHP. You will need to have the following items ready before beginning setup and deployment:
      - The IP address or DNS name of the webserver the app will be served from (SSH must be enabled & keys created - see [this article](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys--2) for help)
     - [Yarn](https://yarnpkg.com/lang/en/docs/install) installed on your server
-    - [Node](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04) installed on your server, versions 8 or above
+    - [Node](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04) installed on your server, versions 8 or above (also, see [this AskUbuntu answer](https://askubuntu.com/a/480642) if you need help updating the version installed on your machine)
     - [PHP](http://php.net/manual/en/install.php) (preferably 7.0+) installed on your server and wired up to your web server of choice
     - Both the `mcrypt` and `pdo_mysql` PHP extensions enabled. To check, run `php -m | grep mcrypt` and `php -m | grep pdo_mysql` - if each command returns `mcrypt` and `pdo_mysql` respectively, they are installed.
     - A long, randomly generated JWT seed token (see 504-bit WPA keys on https://randomkeygen.com/ )
