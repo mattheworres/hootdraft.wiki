@@ -7,7 +7,7 @@ Seamlessly deploy new versions of PHPDraft using Deployer.
 1. Run **`vendor/bin/dep import`** and provide the settings importer with the location of your settings backup.
     * Alternatively, if you have no settings backup you should run the PHP Draft setup wizard by running **`vendor/bin/dep setup`**. After completing the wizard, it is recommended you back your settings up by running **`vendor/bin/dep backup`**
 1. Run **`vendor/bin/dep deploy`** to begin the deployment process.
-1. _Optional_: If using php-fpm, you will need to [restart the service](https://serverfault.com/a/189961) as the deployment process uses symlinks, and  PHP will still be using the previous release of code.
+1. **_Optional_**: If using php-fpm, you will need to [restart the service](https://serverfault.com/a/189961) as the deployment process uses symlinks, and  PHP will still be using the previous release of code.
 
 # Upgrading PHP Draft 2.1 to 2.2 using Deployer
 
