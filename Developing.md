@@ -22,28 +22,38 @@ A working (or stubbed out) local SMTP server to simulate sending mail. User regi
 + Then access the web interface running on http://localhost:1080 to see all emails sent by the API
 
 # Running Locally
-First, you should treat your local copy of the repository as an installation of PHP Draft - so first follow README.md 's Install section.
-
 The repository purposefully does not track any code in the `/vendor`, `/node_modules` or `/bower_components` folders. Instead, the project relies on 3 separate package managers to manage third party libraries: **Composer**, **npm** and **Bower**. There's a multitude of reasons for why (these three folders combine for over **150MB** of disk space is a big one, but I digress), but each time you clone the repository or pull down major changes, you'll need to run these three following commands to keep the app running.
 
-Use **Composer** to download all of the API's third party dependencies by opening a commandline/terminal window and navigating to the base directory of the PHP Draft repository and executing:
+1. Use **Composer** to download all of the API's third party dependencies by opening a commandline/terminal window and navigating to the base directory of the PHP Draft repository and executing:
   ```shell
   composer install
   ```
   
-Next, ask **yarn** to pull down all local third party dependencies related to the build process:
+2. Have **yarn** to pull down all local third party dependencies related to the build process:
   ```shell
   yarn install
   ```
-  
-## Great! Now you're ready to use the Gulp toolchain to piece together everything on the front end!
+3. Make a copy of `/deploy/deploy.php.release` to the base directory and rename it `deploy.php`
 
-At the base directory of the repository, invoke **Gulp** to build the project locally:
+4. Now use the settings wizard to create & export or import previously created settings:
+
+    * **If setting up for the first time**: run **`vendor/bin/dep setup`** and follow the prompts to set all necessary variables for PHP Draft to run locally.
+    * **If you've already run the setup wizard for your local installation before**, run **`vendor/bin/dep import`** and follow prompts to import your PHP Draft app settings
+
+5. At the base directory of the repository, invoke **Gulp** to build the project locally:
 
   ```shell
   gulp build
   ```
+
+6. Now open a web browser and open the URL that your web server is pointing at (`http://localhost` or `http://localhost:8080` for example) and verify that everything is working.
+
+7. If everything works as expected, run **`vendor/bin/dep export`** to export your working settings so you can re-import them at another time (especially useful if you plan to deploy work-in-progress code to a different environment from this directory - the `import` command allows you to switch between the two quickly!)
   
+### Great! You're up and running. Be sure to re-run `gulp build` when you make any changes to the Angular project in order to re-compile the frontend app.
+
+# Frontend Build Options
+
 There are several flags that can be set that change how or what processes are run during the build:
 
   Gulp Build Flag                      | Notes
