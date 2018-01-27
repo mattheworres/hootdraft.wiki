@@ -52,6 +52,11 @@ The repository purposefully does not track any code in the `/vendor`, `/node_mod
   
 ### Great! You're up and running. Be sure to re-run `gulp build` when you make any changes to the Angular project in order to re-compile the frontend app.
 
+# Making Database Updates
+You will need to run migrations when new ones have been added from the main repository. Easiest way to do this is to simply run Phinx's migrate command: **`vendor/bin/phinx migrate`**.
+
+Similarly, if you wish to add or edit columns or tables, you'll need to do so by creating a new migration. [Follow the Phinx documentation](http://docs.phinx.org/en/latest/commands.html#the-create-command) on how to do so.
+
 # Frontend Build Options
 
 There are several flags that can be set that change how or what processes are run during the build:
