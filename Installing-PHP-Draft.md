@@ -8,9 +8,9 @@
     - [Node](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04) installed on your server, versions 8 or above (also, see [this AskUbuntu answer](https://askubuntu.com/a/480642) if you need help updating the version installed on your machine)
     - [PHP](http://php.net/manual/en/install.php) (preferably 7.0+) installed on your server and wired up to your web server of choice
     - Both the `mcrypt` and `pdo_mysql` PHP extensions enabled. To check, run `php -m | grep mcrypt` and `php -m | grep pdo_mysql` - if each command returns `mcrypt` and `pdo_mysql` respectively, they are installed.
-    - A long, randomly generated JWT seed token (generate at least a 32-character key at [Random.org](https://www.random.org/strings/) or generate your own )
-    - Google Recaptcha 2 ( https://www.google.com/recaptcha ) registration, both public and private keys
-    - SMTP server credentials (like https://www.mailgun.com )
+    - A long, randomly generated JWT seed token (generate at least a 32-character token using a generator - [Google](http://lmgtfy.com/?q=generate+long+random+string) can help :) )
+    - [Google Recaptcha 2](https://www.google.com/recaptcha) registration, both public and private keys
+    - SMTP server credentials (like [Mailgun](https://www.mailgun.com) )
     - The absolute file path to the base directory the application will be stored on the webserver
          - **IMPORTANT** Requests from Apache/Nginx/IIS should be pointed to a [symbolic link](https://en.wikipedia.org/wiki/Symbolic_link) called `current` located within the `yoursite.com` folder (`/var/www/yoursite.com/current`, for example) which will be auto-created and updated during the PHPDraft deployment. Ensure the SSH user has full write permission to this directory, too.
 		 - Within the `yoursite.com` folder on your server, multiple folders will (eventually, after multiple deployments) exist, each named a sequential number corresponding to the "build" contained within (so you will see folders `1` and `2` within the `yoursite.com` folder after 2 deployments). The symbolic link (`current`) will be automatically updated to point to the latest build during deployment.
