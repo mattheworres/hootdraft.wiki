@@ -1,3 +1,5 @@
+*I will eventually be phasing this page out, as the workflow will be slightly changing for a couple of different reasons. I will eventually replace this page with the new version, but the gist will be mostly the same.* -Matt, August 2018
+
 Want to work on your own custom version of PHP Draft, or have an idea for a great feature? Here's how you can be up and running in a few short minutes (or perhaps a few long minutes, depending on your internet speed).
 
 # Tools Required
