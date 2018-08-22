@@ -17,7 +17,11 @@ A working (or stubbed out) local SMTP server to simulate sending mail. User regi
 # Bringing a Virtual Machine Up
 So, assuming you've checked out the code from either the main repository, or your own fork of it, make sure you have your favorite terminal software opened (Powershell or cmd on Windows, iTerm or terminal in Mac for instance) and change into the base directory for the repository. The directory should include a `Vagrantfile` file (no filetype) in it:
 
-+ Start by performing a simple `vagrant up` command. This tells Vagrant to spin up a new virtual machine according to the instructions laid out already in the project. This will take a few minutes of time, because Vagrant has a recipe script of sorts that it will follow to install and configure all software that is needed for PHPDraft to run. If curious, take a look at `vagrant-config/bootstrap.sh` to see just what kind of things its doing.
++ Start by performing a simple command:
+  ```shell
+  vagrant up
+  ```
+This tells Vagrant to spin up a new virtual machine according to the instructions laid out already in the project. This will take a few minutes of time, because Vagrant has a recipe script of sorts that it will follow to install and configure all software that is needed for PHPDraft to run. If curious, take a look at `vagrant-config/bootstrap.sh` to see just what kind of things its doing.
 + Once completed, Vagrant should simply hand back control of your shell. Now, we can ask Vagrant to help us enter into an [SSH](https://en.wikipedia.org/wiki/Secure_Shell) with the new virtual machine we just asked it to create and configure for us: `vagrant ssh`. Once you are inside the SSH, you should get a message similar to "Welcome to Ubuntu xx.xx.x LTS", and it will indicate that you have a shell awaiting your input: `vagrant@phpdraft-dev:~$`
 
 # You've Spun a VM Up... Now What?
@@ -62,8 +66,38 @@ The repository purposefully does not track any code in the `/vendor` or `/node_m
 8. Now open a web browser and open the URL `http://localhost:8000` and verify that everything is working.
 
 9. If everything works as expected, run **`vendor/bin/dep export`** to export your working settings so you can re-import them at another time (especially useful if you plan to deploy work-in-progress code to a different environment from this directory - the `import` command allows you to switch between the two quickly!) If you enabled a synced folder for your settings folder in step #5 above, then provide that path (`/phpdraft-settings` by default) to the `export` method.
+
+# Making MySQL Accept Network Connections
+If you're like me, I prefer a GUI client to connect to MySQL (MySQL Workbench, SQLYog or Sequel Pro, for example). In order to allow this to work, we need to update the `root` MySQL user's privileges:
+
+1. Jump into an SSH in the VM:
+  ```shell
+  vagrant ssh
+  ```
+
+2. Log in to MySQL (when prompted, provide `passw0rd` as the password)
+  ```shell
+  mysql -u root -p
+  ```
+
+3. Execute the following command within the mysql shell:
+  ```shell
+  GRANT ALL PRIVILEGES ON *.* TO root@'%' IDENTIFIED BY 'passw0rd';
+  ```
+
+4. And that's it! (You can leave the mysql shell with a simple `exit` command).
+
+Use the following credentials to connect to the MySQL server hosted within the VM:
+
+Credential | Value
+----- | ----- 
+Host | `127.0.0.1`
+Username | `root`
+Password | `passw0rd`
+Port | `3307`
   
-### Great! You're up and running. Be sure to re-run `gulp build` when you make any changes to the Angular project in order to re-compile the frontend app.
+# Great! You're up and running!
+Just be sure to re-run `gulp build` in order to re-compile the application when making changes. There is a `watch` task within Gulp that needs tweaked to work but I've neglected to fix it up until now. PRs, pleez :)
 
 # Making Database Updates
 You will need to create migrations if you wish to add or edit columns or tables, you'll need to do so by creating a new migration. [Follow the Phinx documentation](http://docs.phinx.org/en/latest/commands.html#the-create-command) on how to do so.
@@ -73,7 +107,7 @@ You will need to create migrations if you wish to add or edit columns or tables,
 There are several flags that can be set that change how or what processes are run during the build:
 
   Gulp Build Flag                      | Notes
-  ---------------------------      | -------------
+  -------------------------------      | -------------
   `--minify`             | `boolean` Run minification on all Coffeescript transpilation (greatly reduces filesize for better network performance)
   `--templates`    | `boolean` Compile HTML Angular templates into the Javascript for better network performance
   `--concat`             | `boolean` Concatenate similar Javascript files together into singular files like `vendor.js` and `app.js` (also for better network performance)
