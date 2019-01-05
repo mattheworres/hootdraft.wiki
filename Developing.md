@@ -1,70 +1,129 @@
-*I will eventually be phasing this page out, as the workflow will be slightly changing for a couple of different reasons. I will eventually replace this page with the new version, but the gist will be mostly the same.* -Matt, August 2018
-
-Want to work on your own custom version of PHP Draft, or have an idea for a great feature? Here's how you can be up and running in a few short minutes (or perhaps a few long minutes, depending on your internet speed).
+Want to work on your own custom version of PHP Draft, or have an idea for a great feature? Awesome! The steps below will get you up and running with a virtual machine that contains everything you'll need to get started:
 
 # Tools Required
-+ **Yarn** installed globally. Yarn does a fantastically speedy job of installing all frontend dependencies from the NPM package repository.
-+ Install the [**Composer**](https://getcomposer.org) PHP package manager
-+ A working webserver locally that is pointed to your local copy of the repository (XAMPP or IIS Express both work - that setup is beyond the scope of this document)
-+ A working MySQL server locally that has an empty `phpdraft` database as well as a user account that can access it (again, setup is beyond the scope of this document)
++ [**Git**](https://git-scm.com/downloads) installed. (you're viewing this wiki page about developing software on Github, let's assume you're familiar with this piece of software 😸)
++ [**VirtualBox**](https://www.virtualbox.org/wiki/Downloads) installed. (VirtualBox is free virtualization software from Oracle that allows you to run virtual machines)
++ [**Vagrant**](https://www.vagrantup.com/downloads.html) installed. (Vagrant is a free VM management tool that allows developers to share easily reproducible development environments)
 
-## Optional (but helpful) Tools
-A working (or stubbed out) local SMTP server to simulate sending mail. User registration may seem broken on the front end (because the API will not get a response from an SMTP server), but you can manually enable and make the user account an admin as you do in the README.md instructions. A Ruby gem called **Mailcatcher** was useful to me while developing ([Papercut](https://github.com/jaben/papercut) is a nice Windows-only helper, too), and you can install it with these steps:
-+ Install **Ruby** : [Linux/Mac OSX](https://www.ruby-lang.org/en/documentation/installation/) or [Windows](http://rubyinstaller.org/)
-+ Install [**RubyGems**](https://rubygems.org/pages/download)
-+ Install **Mailcatcher**:
+## Optional Mail Server
+A working (or stubbed out) local SMTP server to simulate sending mail. User registration may seem broken on the front end (because the API will not get a response from an SMTP server), but you can manually enable and make the user account an admin as you do in the README.md instructions. There's a great Ruby gem called **Mailcatcher** that can setup a "pretend" SMTP server for local development purposes, and rather than installing Ruby and Rubygems on your local machine, just use Docker to stand one up instead:
++ Install [Docker](link-here)
++ Pull the [tophfr/mailcatcher](https://hub.docker.com/r/tophfr/mailcatcher/) image into your Docker instance (using the Kitematic tool that comes with Docker provides a really nice UI), ensure there's a port mapping for port `1025` and then start the container
++ Update `appsettings.php`:
+  + `MAIL_SERVER` is `localhost` (`10.0.2.2` if using Vagrant)
+  + `MAIL_PORT` is `1025`
++ Then access the web interface running on http://localhost:8080 to see all emails sent by the API
+
+# Bringing a Virtual Machine Up
+So, assuming you've checked out the code from either the main repository, or your own fork of it, make sure you have your favorite terminal software opened (Powershell or cmd on Windows, iTerm or terminal in Mac for instance) and change into the base directory for the repository. The directory should include a `Vagrantfile` file (no filetype) in it:
+
+Start by performing a simple command:
   ```shell
-  gem install mailcatcher 
+  vagrant up
   ```
-+ Run **Mailcatcher**:
+This tells Vagrant to spin up a new virtual machine according to the instructions laid out already in the project. This will take a few minutes of time, because Vagrant has a recipe script of sorts that it will follow to install and configure all software that is needed for PHPDraft to run. If curious, take a look at `vagrant-config/bootstrap.sh` to see just what kind of things its doing.
+
+Once completed, Vagrant should simply hand back control of your shell. Now, we can ask Vagrant to help us enter into an [SSH](https://en.wikipedia.org/wiki/Secure_Shell) with the new virtual machine we just asked it to create and configure for us: 
   ```shell
-  mailcatcher
+  vagrant ssh
   ```
-+ Update `appsettings.php` to point to `localhost:1025` (`MAIL_SERVER` is `localhost`, `MAIL_PORT` is `1025`)
-+ Then access the web interface running on http://localhost:1080 to see all emails sent by the API
+Once you are inside the SSH, you should get a message similar to "Welcome to Ubuntu xx.xx.x LTS", and it will indicate that you have a shell awaiting your input: `vagrant@phpdraft-dev:~$`
 
-# Running Locally
-The repository purposefully does not track any code in the `/vendor`, `/node_modules` or `/bower_components` folders. Instead, the project relies on 3 separate package managers to manage third party libraries: **Composer**, **npm** and **Bower**. There's a multitude of reasons for why (these three folders combine for over **150MB** of disk space is a big one, but I digress), but each time you clone the repository or pull down major changes, you'll need to run these three following commands to keep the app running.
+# You've Spun a VM Up... Now What?
+The repository purposefully does not track any code in the `/vendor` or `/node_modules` folders. Instead, the project relies on 2 package managers to manage third party libraries: **Composer**, **Yarn** (using the **npm** package repository). Each time you clone the repository or pull down major changes, you'll need to run these following commands to keep the app running.
 
-1. Use **Composer** to download all of the API's third party dependencies by opening a commandline/terminal window and navigating to the base directory of the PHP Draft repository and executing:
+1. Within an open SSH with the VM, first ensure you navigate to the shared folder that Vagrant helpfully keeps in sync between the VM and your host machine: `cd /vagrant`
+
+2. Use **Composer** to download all of the API's third party dependencies:
   ```shell
   composer install
   ```
   
-2. Have **yarn** to pull down all local third party dependencies related to the build process:
+3. Have **Yarn** to pull down all local third party dependencies related to the build process:
   ```shell
-  yarn install
+  sudo yarn
   ```
-3. Make a copy of `/deploy/deploy.php.release` to the base directory and rename it `deploy.php`
+(note: normally, outside of a Vagrant VM you do **not** use `sudo` to perform actions with **Yarn**, however there are oddities with how Vagrant manages synced folders that breaks our use of **Yarn**, so we do that here. Elsewhere, though: be warned)
+
+4. Make a copy of the deploy script to the base directory and rename it with this command within the VM SSH:
+  ```shell
+  cp deploy/deploy.php.release deploy.php
+  ```
 
 4. Now use the settings wizard to create & export or import previously created settings:
 
-    * **If setting up for the first time**: run **`vendor/bin/dep setup`** and follow the prompts to set all necessary variables for PHP Draft to run locally.
-    * **If you've already run the setup wizard for your local installation before**, run **`vendor/bin/dep import`** and follow prompts to import your PHP Draft app settings
+    * **If setting up for the first time**:
+    ```shell
+    php vendor/bin/dep setup
+    ```
+    
+    * **If you've already run the setup wizard for your local installation before**:
+    ```shell
+    php vendor/bin/dep import
+    ```
 
-5. At the base directory of the repository, invoke **Gulp** to build the project locally:
+5. Optionally, if you are using either of the **Backup** or **Import** options with the settings wizard, you'll likely want to ensure Vagrant is providing a synced folder for this purpose: 
+    + Open `Vagrantfile` and find the line that starts with `#NOTE: For app-specific settings:`
+    + Edit the first relative path enclosed in double quotes after `config.vim.synced_folder` to point to the folder you wish to save and retrieve settings from
+    + Perform a `vagrant reload` to ensure that the virtual machine has this synced folder.
+    + Now, when the settings wizard asks where to save or retrieve to/from, you can provide `/phpdraft-settings`
+
+6. Invoke **Gulp** to build the project locally:
 
   ```shell
   gulp build
   ```
 
-6. Now open a web browser and open the URL that your web server is pointing at (`http://localhost` or `http://localhost:8080` for example) and verify that everything is working.
+7. Use **Phinx** to run all migrations to create the database structures necessary:
+  ```shell
+  php vendor/bin/phinx migrate
+  ```
 
-7. If everything works as expected, run **`vendor/bin/dep export`** to export your working settings so you can re-import them at another time (especially useful if you plan to deploy work-in-progress code to a different environment from this directory - the `import` command allows you to switch between the two quickly!)
+8. Now open a web browser and open the URL `http://localhost:8000` and verify that everything is working.
+
+9. If everything works as expected, run **`vendor/bin/dep export`** to export your working settings so you can re-import them at another time (especially useful if you plan to deploy work-in-progress code to a different environment from this directory - the `import` command allows you to switch between the two quickly!) If you enabled a synced folder for your settings folder in step #5 above, then provide that path (`/phpdraft-settings` by default) to the `export` method.
+
+# Making MySQL Accept Network Connections
+If you're like me, I prefer a GUI client to connect to MySQL (MySQL Workbench, SQLYog or Sequel Pro, for example). In order to allow this to work, we need to update the `root` MySQL user's privileges:
+
+1. Jump into an SSH in the VM:
+  ```shell
+  vagrant ssh
+  ```
+
+2. Log in to MySQL (when prompted, provide `passw0rd` as the password)
+  ```shell
+  mysql -u root -p
+  ```
+
+3. Execute the following command within the mysql shell:
+  ```shell
+  GRANT ALL PRIVILEGES ON *.* TO root@'%' IDENTIFIED BY 'passw0rd';
+  ```
+
+4. And that's it! (You can leave the mysql shell with a simple `exit` command).
+
+Use the following credentials to connect to the MySQL server hosted within the VM:
+
+Credential | Value
+----- | ----- 
+Host | `127.0.0.1`
+Username | `root`
+Password | `passw0rd`
+Port | `3307`
   
-### Great! You're up and running. Be sure to re-run `gulp build` when you make any changes to the Angular project in order to re-compile the frontend app.
+# Great! You're up and running!
+Just be sure to re-run `gulp build` in order to re-compile the application when making changes. Additionally, you can run `gulp watch` which asks Gulp to watch for changes on the filesystem, and re-compile the associated files (JS, CSS, or templates) as necessary. This feature may need tweaking/fixing, but PRs are welcome! 😸 
 
 # Making Database Updates
-You will need to run migrations when new ones have been added from the main repository. Easiest way to do this is to simply run Phinx's migrate command: **`vendor/bin/phinx migrate`**.
-
-Similarly, if you wish to add or edit columns or tables, you'll need to do so by creating a new migration. [Follow the Phinx documentation](http://docs.phinx.org/en/latest/commands.html#the-create-command) on how to do so.
+You will need to create migrations if you wish to add or edit columns or tables, you'll need to do so by creating a new migration. [Follow the Phinx documentation](http://docs.phinx.org/en/latest/commands.html#the-create-command) on how to do so.
 
 # Frontend Build Options
 
 There are several flags that can be set that change how or what processes are run during the build:
 
   Gulp Build Flag                      | Notes
-  ---------------------------      | -------------
+  -------------------------------      | -------------
   `--minify`             | `boolean` Run minification on all Coffeescript transpilation (greatly reduces filesize for better network performance)
   `--templates`    | `boolean` Compile HTML Angular templates into the Javascript for better network performance
   `--concat`             | `boolean` Concatenate similar Javascript files together into singular files like `vendor.js` and `app.js` (also for better network performance)
