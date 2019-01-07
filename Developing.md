@@ -7,7 +7,7 @@ Want to work on your own custom version of PHP Draft, or have an idea for a grea
 
 ## Optional Mail Server
 A working (or stubbed out) local SMTP server to simulate sending mail. User registration may seem broken on the front end (because the API will not get a response from an SMTP server), but you can manually enable and make the user account an admin as you do in the README.md instructions. There's a great Ruby gem called **Mailcatcher** that can setup a "pretend" SMTP server for local development purposes, and rather than installing Ruby and Rubygems on your local machine, just use Docker to stand one up instead:
-+ Install [Docker](link-here)
++ Install [Docker](https://www.docker.com/get-started)
 + Pull the [tophfr/mailcatcher](https://hub.docker.com/r/tophfr/mailcatcher/) image into your Docker instance (using the Kitematic tool that comes with Docker provides a really nice UI), ensure there's a port mapping for port `1025` and then start the container
 + Update `appsettings.php`:
   + `MAIL_SERVER` is `localhost` (`10.0.2.2` if using Vagrant)
