@@ -12,6 +12,7 @@ A working (or stubbed out) local SMTP server to simulate sending mail. User regi
 + Update `appsettings.php`:
   + `MAIL_SERVER` is `localhost` (`10.0.2.2` if using Vagrant)
   + `MAIL_PORT` is `1025`
+  + `MAIL_DEVELOPMENT` is `true`
 + Then access the web interface running on http://localhost:8080 to see all emails sent by the API
 
 # Bringing a Virtual Machine Up
