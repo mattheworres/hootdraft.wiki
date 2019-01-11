@@ -1,3 +1,17 @@
+# v2.2.1
+**Fixes**
+**REMOVED**: Coffeescript. Thanks to the [Decaffeinate](https://github.com/decaffeinate/decaffeinate) tool, I was able to convert it all into ES6 syntax, which is what I work with at my day job.
+
+**UPDATED** A lot of the Angular code to be more consistent and use Angular 1.5 Components, as well as re-ordering of the project file structure to make it less split and more grouped at a feature level.
+
+**UPDATED** A good chunk of the draft data access strategy in Angular was reworked as well, to be more explicit about what was responsible for getting data, and also having a clean way for multiple components to ask for it without making duplicate server requests. Also got rid of most `$scope` usages, instead most or all data is put on the controllers.
+
+**REMOVED** Bower and NPM as tools, replacing them with Yarn.
+
+**ADDED** A Vagrant configuration for local development. Given that you have Vagrant and VirtualBox installed on your machine (as well as your favorite code editor), you can have a fully fledged LEMP stack that has Gulp, Yarn, Composer, Phinx and Deployer already installed and ready to go. Head over to the [Developing wiki page](https://github.com/mattheworres/phpdraft/wiki/Developing) for step-by-step instructions on how to do that.
+
+**FIXED** A few bugs that I found in the client side as I was refactoring the Angular code. Nothing huge, but things like the dropdowns on the Add Trade screen weren't quite working, etc.
+
 # v2.2.0
 **Official Release**
 
