@@ -1,5 +1,7 @@
 # v2.2.1
-**Fixes**
+### January 5, 2019
+**Fixes Release** (if I'm being honest I may have botched the semver here, but almost all of this is code refactor and a paying down of technical debt, so it doesn't feel like a minor update, but a patch as far as the user is concerned)
+
 **REMOVED**: Coffeescript. Thanks to the [Decaffeinate](https://github.com/decaffeinate/decaffeinate) tool, I was able to convert it all into ES6 syntax, which is what I work with at my day job.
 
 **UPDATED** A lot of the Angular code to be more consistent and use Angular 1.5 Components, as well as re-ordering of the project file structure to make it less split and more grouped at a feature level.
@@ -13,6 +15,7 @@
 **FIXED** A few bugs that I found in the client side as I was refactoring the Angular code. Nothing huge, but things like the dropdowns on the Add Trade screen weren't quite working, etc.
 
 # v2.2.0
+### January 20, 2018
 **Official Release**
 
 **ADDED**: Deployer automated deployments with settings wizard and settings export/import. This should make installing a release (downloaded from the Github Releases page) super easy and repeatable with less human error. Follow the settings wizard once, and then allow it to back up your settings in a secure folder locally so that you can import them each time you download a new release. Maintain settings for multiple instances to easily keep them up to date. I also added a packaging task with Deployer to make building the release ZIP files for Github more repeatable and with less human error. Because I error. A lot.
@@ -28,6 +31,7 @@
 **FIXED** Updated PHPMailer dependency to skirt a security issue (thanks to Scrutinizer!)
 
 # v2.1.0
+### August 13, 2016
 **Official Release**
 
 **ADDED**: Depth chart view. Something I've wanted to implement for years (literally). Specify which positions your league drafts for, then managers can use a drag-and-drop (desktop only - I'd like to get a mobile friendly view eventually) to setup their depth charts.
@@ -43,6 +47,7 @@
 **UPDATED** 2016 NFL player CSV data for the soon-to-be-here season.
 
 # v2.0.3
+### April 14, 2016
 **Hotfix Release**
 
 Fixed issue with missing MLB player data (sorry Joey Votto, Anthony Rizzo, Josh Harrison et. al.)
@@ -54,6 +59,7 @@ Fixed a few random issues related to Extended NFL leagues. Saved myself entering
 Also updated frontend and backend dependencies, including the libraries to use JSON web tokens with Silex.
 
 # v2.0.2
+### March 15, 2016
 **Hotfix Release**
 
 Fixed issue #9 with UTC dates not displaying in local timezones properly.
@@ -61,6 +67,7 @@ Fixed issue #9 with UTC dates not displaying in local timezones properly.
 Updated 2016 MLB player CSV data for the soon-to-be-here season.
 
 # v2.0.1
+### February 2, 2016
 **Hotfix Release**
 
 Fixed a minor version where admins couldn't see completed password-protected drafts.
@@ -72,6 +79,7 @@ Rather than including appsettings.php in the directory above, it now stays in th
 CSV data wasn't updated, but included in this release still. Will update MLB data in about a month (more free agent signings to go still)
 
 # v2.0.0
+### January 16, 2016
 **Official Release**
 
 **COMPLETE PROJECT REWRITE**
@@ -87,6 +95,7 @@ Project development is now considerably more complicated for beginners. Please s
 Also, thanks to @JustinPyvis for the Super Rugby sports player data, and @YamieSquirrel for additional QA help!
 
 # v1.3.0
+### January 18, 2016
 **Official Release**
 
 **ADDED**: PHP autoloading to the entire app. This should help speed the app up in most instances - previously every file was being loaded on every request, but now autoloading allows us to lazy-load files as they're required.
@@ -98,6 +107,7 @@ Also, thanks to @JustinPyvis for the Super Rugby sports player data, and @YamieS
 **UPDATED**: MLB 2015 rosters CSV.
 
 # v1.2.0
+### January 10, 2016
 **Official Release**
 
 **FIXED**: REWROTE PUBLIC DRAFT BOARD. Finally, a solution I am happy with. I also re-did the styling of the board and am fairly happy with how it looks. While the board still does polling (checks every X seconds to see if there's been another pick), it only downloads data from the server that it needs. Using a counter, it's able to grab any updated picks and new ones. Before, if you edited a pick you'd have to wait until you added a new one before it showed up, but now it will show up on everyone's draft board as soon as possible.
@@ -112,6 +122,7 @@ Also, thanks to @JustinPyvis for the Super Rugby sports player data, and @YamieS
 
 
 # v1.1.1
+### January 10, 2016
 **Critical Fixes Release**
 
 **FIXED**: Autocomplete issue - did not properly use ! (PHP Not operator) when checking the UseComplete flag
