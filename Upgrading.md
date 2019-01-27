@@ -6,9 +6,11 @@ Server requirements can be found in the [install instructions](https://github.co
 
 1. Download the latest release from [the project releases page](https://github.com/mattheworres/phpdraft/releases), extract it to a temporary local folder
 1. Open a terminal window and navigate to the temporary local folder.
-1. Run **`vendor/bin/dep import`** and provide the settings importer with the location of your settings backup.
-    * Alternatively, if you have no settings backup you should run the PHP Draft setup wizard by running **`vendor/bin/dep setup`**. After completing the wizard, it is recommended you back your settings up by running **`vendor/bin/dep backup`**
-1. Run **`vendor/bin/dep deploy`** to begin the deployment process.
+    * Note here that every call to the Deployer binary (`vendor/bin/dep`) will include `local` at the end. This corresponds to the value specified in your `deploy.php` file for `stage`. If you never changed this, continue using `local`, but if you have multiple environments you deploy to, you may find it helpful as an extra check before you accidentally deploy the wrong settings to the wrong environment.
+1. Run **`vendor/bin/dep import local`** and provide the settings importer with the location of your settings backup.
+    * Alternatively, if you have no settings backup you should run the PHP Draft setup wizard by running **`vendor/bin/dep setup local`**. After completing the wizard, it is recommended you back your settings up by running **`vendor/bin/dep backup local`**
+    * Pay attention to changelogs and release notes when upgrading. Occasionally, **you will need to re-run the setup wizard** in order to generate new settings as breaking changes occasionally make their way into these files. As a rule, I will **always** bump up the *minor* version number (the middle one) when new settings must be generated, but updates to the *patch* number (the last one) will suggest you needn't update them.
+1. Run **`vendor/bin/dep deploy local`** to begin the deployment process.
 1. **_Optional_**: If using php-fpm, you will need to [restart the service](https://serverfault.com/a/189961) as the deployment process uses symlinks, and  PHP will still be using the previous release of code.
 1. **Important!** Be sure to wipe your browser's cache before reloading your install (in Chrome, open the Developer Tools, then you can right click on the Refresh button and select "Empty Cache and Hard Reload") and verify that the upgrade worked before finishing.
 
