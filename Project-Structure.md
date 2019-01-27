@@ -26,22 +26,17 @@ The front end of the app utilizes the [AngularJS](http://www.angularjs.org) fram
 
 The app also uses [Twitter Bootstrap](http://getbootstrap.com/) in order to provide a nicer more standardized user interface that leverages some really nice interface components. Bootstrap is known for allowing dead-simple responsive layouts - a single HTML file can describe where everything needs to be on-screen for both a smartphone screen (600 pixels wide) or a ultra high-end desktop monitor (2,800+ pixels wide) - and update dynamically as the screen size changes.
 
-The app's Javascript is actually not written in Javascript - its source is written in [Coffeescript](http://coffeescript.org/) and then is transpiled into Javascript that browsers understand.
+The app's Javascript is written in ES6 - its source is transpiled into Javascript using [Babel](https://babeljs.io/) that more browsers can understand.
 
 Additionally, the CSS for the app is written in [LESS](http://lesscss.org/) and then processed into browser-readable CSS.
 
-`/coffee/app.coffee` is the definition of the main `app` module, and it defines all third party module dependencies that other classes may invoke (Angular leverages dependency injection)
+`/app/features/app.coffee` is the definition of the main `app` module, and it defines all third party module dependencies that other classes may invoke (Angular leverages dependency injection)
 
-`/coffee/router.coffee` defines all "page" routes within the Angular single page app. This ties a URL route (in the browser's address bar) to a Controller file, and marries both of them to an HTML Template file. So going to `/draft/3` means that `DraftIndexController` is handed a `draft_id` parameter value of `3`, and `/templates/draft/index.html` is the template the user is rendered. Simple, right? :)
+`/app/features/config/` contains files that configure the app once, so it includes putting the JWT auth token (if present) on every request.
 
-`/coffee/config/` contains files that configure the app once, so it includes putting the JWT auth token (if present) on every request.
+From here, each folder roughly represents a "feature" of the application, which also loosely maps to an [AngularJS module](https://docs.angularjs.org/api/ng/function/angular.module) - each module is a child of the main `phpdraft` module, which is the entire application. Each module is responsible for:
 
-`/coffee/constants/` contains values that will not change, but are defined to help skirt the [magic string](https://en.wikipedia.org/wiki/Magic_string) anti-pattern
+1. Defining its upstream dependencies, which then signal to AngularJS to provide dependency injection for if necessary
+1. Defining the routes that its components and directives will listen for
 
-`/coffee/controllers/` are classes that are responsible for handling user requests to load a new "page" of the application. They contain interaction logic that includes making calls to the API for data that views (**templates** in the Angular world) will need
-
-`/coffee/directives/` are Angular-specific classes that encapsulate both a specific piece of front end HTML as well as a lightweight piece of Javascript backend to handle user interaction code. In most instances you can consider a custom directive a *cookie cutter* of HTML and Javascript goodness :)
-
-`/coffee/listeners/` are containers of logic within Angular's `run` block that contain an event listener using Angular's built-in [pub-sub](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) architecture. One event per file at most, this is code that will occur asynchronously.
-
-`/coffee/services/` are classes that encapsulate business logic that Controllers shouldn't need to know
+This last part was introduced recently (ATOW) as a move from pre-AngularJS 1.5 architecture to a new 1.5+ structuring. Feature files are now stored horizontally rather than vertically - previously in order to find the template that matched a particular component, you'd have to do this odd tree traversal of up to the main, then down into the templates folder, which was tiresome and not very efficient. I blame myself for this, as I specifically had a friend and colleague named Doug that suggested I change this AS I WAS WRITING THE APP, but I was hardheaded and set in my ways at the time. Thank you Doug for suggesting I do better. I'll try better in the future :)
