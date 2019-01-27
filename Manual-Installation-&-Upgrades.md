@@ -1,4 +1,4 @@
-If you are unable to use the automated deployment process outlined [in the installation instructions](https://github.com/mattheworres/phpdraft/wiki/Installing-PHP-Draft), there is are a few additional boxes that you *must* check in order to manually install PHP Draft 2.2+:
+If you are unable to use the automated deployment process outlined [in the installation instructions](https://github.com/mattheworres/phpdraft/wiki/Installing-Hoot-Draft), there is are a few additional boxes that you *must* check in order to manually install PHP Draft 2.2+:
 
 * Must have a MySQL instance with a login that you can login to from outside of the server, and has full read/write permissions to the PHP Draft database.
 * Must have PHP installed in order to run the Phinx migration tool
