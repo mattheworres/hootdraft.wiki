@@ -1,3 +1,24 @@
+# v2.3.0
+### January 26, 2019
+**Official Release**
+
+**RENAMED**: Despite my severe lack of creativity since the beginning of this project, I have officially decided to rename it from PHP Draft to **Hoot Draft**, complete with a new logo. Namespacing, repo name, domain name, etc. will all be gradually migrated over in a non-breaking sort of way. Hope you like it, it's much less of a mouthful than before! 😸 
+
+**ADDED**: #49 Invite new users feature! For now, open to all commissioners, but in the future if this is abused in any way I'll pull it back for admin-only access, but if you want to invite a pal of yours this gives them a speedy track to getting started
+
+**ADDED**: Commish Action shortcuts. Seems like the navigation is less than intuitive, and putting the actions available to the commissioner right on the main draft page makes sense. Hopefully this makes it easier to use, but I am always open for better suggestions (hit me up on Gitter or Twitter!)
+
+**ADDED**: Pro Player Sports scraper (get it [here](https://github.com/mattheworres/hootdraft-scraper)). Realized when I went to update the NHL and NBA CSV data (sorry guys!) that it was an incredibly dull and time consuming process I no longer wanted to do by hand. In the past I failed to use GUI-based tools, so this time I just decided to write my own with Node and related tools. So go clone that repo and you, too can scrape your own updated player data as needed!
+
+**FIXED**: Vegas Golden Knights exist, and they should've been in the app last year. Whoops.
+
+**FIXED**: Replaced Angular Datatables in favor of Smart-Table, complete with working sorting/filtering for the draft data columns. Because of this, the entire "Leagues by Commissioner" page is gone - you can do the same thing in a much easier way on the home page!
+
+**FIXED**: #45 Replace mcrypt with OpenSSL. This one was silly and honestly I should've had mcrypt removed as a dependency a long time ago. Despite my initial (erroneous) thinking, this will not result in a breaking change for users and should upgrade without a hitch or any user intervention.
+
+**FIXED**: #46 Library dependency upgrades (Deployer, Phinx, PHPUnit, Silex, Angular, etc.) as well as migrating as many Bower dependencies as possible over to NPM.
+
+
 # v2.2.1
 ### January 5, 2019
 **Fixes Release** (if I'm being honest I may have botched the semver here, but almost all of this is code refactor and a paying down of technical debt, so it doesn't feel like a minor update, but a patch as far as the user is concerned)
