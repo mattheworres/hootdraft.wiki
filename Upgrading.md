@@ -2,7 +2,7 @@
 
 Seamlessly deploy new versions of PHPDraft using Deployer.
 
-Server requirements can be found in the [install instructions](https://github.com/mattheworres/phpdraft/wiki/Installing-PHP-Draft) (Yarn, Node, etc.)
+Server requirements can be found in the [install instructions](https://github.com/mattheworres/phpdraft/wiki/Installing-Hoot-Draft) (Yarn, Node, etc.)
 
 1. Download the latest release from [the project releases page](https://github.com/mattheworres/phpdraft/releases), extract it to a temporary local folder
 1. Open a terminal window and navigate to the temporary local folder.
