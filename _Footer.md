@@ -1,1 +1,1 @@
-### Use a working version of PHP Draft NOW at **[phpdraft.com](https://phpdraft.com)**!
+### Use a working version of Hoot Draft NOW at **[hootdraft.com](https://hootdraft.com)**!
