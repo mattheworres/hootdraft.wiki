@@ -16,7 +16,7 @@
          - **IMPORTANT** Requests from Apache/Nginx/IIS should be pointed to a [symbolic link](https://en.wikipedia.org/wiki/Symbolic_link) called `current` located within the `yoursite.com` folder (`/var/www/yoursite.com/current`, for example) which will be auto-created and updated during the Hoot Draft deployment. Ensure the SSH user has full write permission to this directory, too.
 		 - Within the `yoursite.com` folder on your server, multiple folders will (eventually, after multiple deployments) exist, each named a sequential number corresponding to the "build" contained within (so you will see folders `1` and `2` within the `yoursite.com` folder after 2 deployments). The symbolic link (`current`) will be automatically updated to point to the latest build during deployment.
 
- 1. Open a command prompt or terminal on your computer, and navigate to the temporary local directory (same folder as `index.html`). Type **`vendor/bin/dep setup`** and hit enter to begin the automated Hoot Draft settings wizard. It will ask you questions in the terminal window, type in the answers and hit enter to save.
+ 1. Open a command prompt or terminal on your computer, and navigate to the temporary local directory (same folder as `index.html`). Type **`vendor/bin/dep setup local`** and hit enter to begin the automated Hoot Draft settings wizard. It will ask you questions in the terminal window, type in the answers and hit enter to save.
 
  1. If your Hoot Draft install will be at the base of the domain or subdomain (as in `sub.example.com` or `www.example.com`), **you may skip this step**. If your base URL looks like `www.example.com/phpdraft`, **do the following**:
 
@@ -25,13 +25,13 @@
  1. Make any necessary changes to your `.htaccess` (Unix-like) or `web.config` (Windows) config files.
      - If you updated base `href` tag in `index.html` above, you'll need to edit line 5 of `.htaccess` like so: `RewriteBase /phpdraft`
 
- 1. (Optional) Once the settings wizard has finished, type **`vendor/bin/dep backup`** to take the settings files the wizard created for you in the last step, and back them up in a *secure folder* elsewhere on this machine.
+ 1. (Optional) Once the settings wizard has finished, type **`vendor/bin/dep backup local`** to take the settings files the wizard created for you in the last step, and back them up in a *secure folder* elsewhere on this machine.
 
 >This is helpful when upgrading the app in the future, as you can import these settings before deploying the application. A good suggestion is within your logged in user's home folder (along side Documents and Downloads folders, for example) in a folder called "phpdraft_settings". If you have more than 1 install, you would need to keep them in separate folders within `phpdraft_settings`
 
  1. **Time to deploy!** For best results, ensure your current machine is on hardwired ethernet instead of wireless.
 
- 1. Type **`vendor/bin/dep deploy`** and wait as the deployer automatically uploads the app, installs dependencies and updates the app database. If you receive a success message from the deployer, continue on!
+ 1. Type **`vendor/bin/dep deploy local`** and wait as the deployer automatically uploads the app, installs dependencies and updates the app database. If you receive a success message from the deployer, continue on!
 
      - Check the project Gitter chat, or ping [Matt on Twitter](https://twitter.com/mattheworres) for help in this process.
 
