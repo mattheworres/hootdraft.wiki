@@ -22,18 +22,18 @@ Start by performing a simple command:
   ```shell
   vagrant up
   ```
-This tells Vagrant to spin up a new virtual machine according to the instructions laid out already in the project. This will take a few minutes of time, because Vagrant has a recipe script of sorts that it will follow to install and configure all software that is needed for PHPDraft to run. If curious, take a look at `vagrant-config/bootstrap.sh` to see just what kind of things its doing.
+This tells Vagrant to spin up a new virtual machine according to the instructions laid out already in the project. This will take a few minutes of time, because Vagrant has a recipe script of sorts that it will follow to install and configure all software that is needed for HootDraft to run. If curious, take a look at `vagrant-config/bootstrap.sh` to see just what kind of things its doing.
 
 Once completed, Vagrant should simply hand back control of your shell. Now, we can ask Vagrant to help us enter into an [SSH](https://en.wikipedia.org/wiki/Secure_Shell) with the new virtual machine we just asked it to create and configure for us: 
   ```shell
   vagrant ssh
   ```
-Once you are inside the SSH, you should get a message similar to "Welcome to Ubuntu xx.xx.x LTS", and it will indicate that you have a shell awaiting your input: `vagrant@phpdraft-dev:~$`
+Once you are inside the SSH, you should get a message similar to "Welcome to Ubuntu xx.xx.x LTS", and it will indicate that you have a shell awaiting your input: `vagrant@hootdraft-dev:~$`
 
 # You've Spun a VM Up... Now What?
 The repository purposefully does not track any code in the `/vendor` or `/node_modules` folders. Instead, the project relies on 2 package managers to manage third party libraries: **Composer**, **Yarn** (using the **npm** package repository). Each time you clone the repository or pull down major changes, you'll need to run these following commands to keep the app running.
 
-1. Within an open SSH with the VM, first ensure you navigate to the shared folder that Vagrant helpfully keeps in sync between the VM and your host machine: `cd /vagrant`
+1. Within an open SSH with the VM, first ensure you navigate to the shared folder that Vagrant helpfully keeps in sync between the VM and your host machine: `cd /hootdraft`
 
 2. Use **Composer** to download all of the API's third party dependencies:
   ```shell
@@ -139,7 +139,7 @@ gulp build --minify --templates --concat --env=dist
 To run unit tests for the project, use this command at the base directory of the code:
 
 ```shell
-vendor/bin/phpunit
+php vendor/bin/phpunit
 ```
 
 Tests are located within the `/tests` folder.
