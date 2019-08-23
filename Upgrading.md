@@ -25,6 +25,6 @@ In addition to adding Deployer deployments, version 2.2 also added Phinx databas
 1. Also ensure that the current user on the computer you intend to publish upgrades from has an SSH key setup with the web server that your current instance of PHP Draft runs on. Deployer utilizes SSH tunnels to connect and upload files as well as run scripts such as Phinx to update the database with any changes. Need help? [Follow this guide](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-1804) to generate an SSH key and install it on your webserver.
 1. Next, grab the `/db/scripts/2.1_to_2.2_Upgrade.sql` script and run it against your PHP Draft database. In addition to changing charsets over to `utf8`, this also adds the necessary Phinx table to track database changes in the future.
 1. Open a terminal window and navigate to the temporary local folder (see above).
-1. Run the PHP Draft setup wizard by running **`vendor/bin/dep setup`**. After completing the wizard, it is recommended you back your settings up by running **`vendor/bin/dep backup`**
-1. Run **`vendor/bin/dep deploy`** to begin the deployment process.
+1. Run the PHP Draft setup wizard by running **`vendor/bin/dep setup local`**. After completing the wizard, it is recommended you back your settings up by running **`vendor/bin/dep backup local`**
+1. Run **`vendor/bin/dep deploy local`** to begin the deployment process.
 1. _Optional_: If using php-fpm, you will need to [restart the service](https://serverfault.com/a/189961) as the deployment process uses symlinks, and  PHP will still be using the previous release of code.
