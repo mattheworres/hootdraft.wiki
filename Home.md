@@ -2,7 +2,7 @@
 
 Documentation is written for version: **2.2**. Last updated **Jan 20, 2018**.
 
-## [Installing PHP Draft](https://github.com/mattheworres/phpdraft/wiki/Installing-PHP-Draft)
+## [Installing PHP Draft](https://github.com/mattheworres/phpdraft/wiki/Installing-Hoot-Draft)
 ## [Upgrading](https://github.com/mattheworres/phpdraft/wiki/Upgrading)
 ## [Manual Installs](https://github.com/mattheworres/phpdraft/wiki/Manual-Installation-&-Upgrades) (if you can't use the automated deployment - not recommended)
 ## [Changelog](https://github.com/mattheworres/phpdraft/wiki/Changelog)
