@@ -117,7 +117,7 @@ Port | `3307`
 Just be sure to re-run `gulp build` in order to re-compile the application when making changes. Additionally, you can run `gulp watch` which asks Gulp to watch for changes on the filesystem, and re-compile the associated files (JS, CSS, or templates) as necessary. This feature may need tweaking/fixing, but PRs are welcome! 😸 
 
 # Making Database Updates
-You will need to create migrations if you wish to add or edit columns or tables, you'll need to do so by creating a new migration. [Follow the Phinx documentation](http://docs.phinx.org/en/latest/commands.html#the-create-command) on how to do so.
+You will need to create migrations if you wish to add or edit columns or tables, you'll need to do so by creating a new migration. [Follow the Phinx documentation](https://book.cakephp.org/phinx/0/en/migrations.html) on how to do so.
 
 # Frontend Build Options
 
